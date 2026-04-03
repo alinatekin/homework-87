@@ -25,3 +25,11 @@ export const createPost = createAsyncThunk<void, FormData>(
         await axiosApi.post('/posts', postData);
     }
 );
+
+export const fetchOnePost = createAsyncThunk<Post, string>(
+    'posts/fetchOne',
+    async (id) => {
+        const response = await axiosApi.get<Post>(`/posts/${id}`);
+        return response.data;
+    }
+);

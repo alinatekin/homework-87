@@ -5,6 +5,7 @@ import Register from './features/users/Register';
 import Login from './features/users/Login';
 import NewPost from "./features/posts/NewPost.tsx";
 import Posts from "./features/posts/Posts.tsx";
+import FullPost from "./features/posts/FullPost.tsx";
 
 const App = () => {
 
@@ -25,11 +26,11 @@ const App = () => {
 
         <Container>
           <Routes>
-            <Route path="/" element={<Typography variant="h4">Here will be posts!</Typography>} />
+            <Route path="/" element={<Posts />} />
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
             <Route path="/new-post" element={<NewPost />} />
-            <Route path="/" element={<Posts />} />
+            <Route path="/posts/:id" element={<FullPost />} />
             <Route path="*" element={<Typography variant="h4">Not Found!</Typography>} />
           </Routes>
         </Container>

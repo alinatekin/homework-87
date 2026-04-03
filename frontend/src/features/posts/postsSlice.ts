@@ -1,15 +1,19 @@
 import { createSlice } from '@reduxjs/toolkit';
-import {fetchPosts, createPost, type Post} from './postsThunks';
+import {fetchPosts, createPost, type Post, fetchOnePost} from './postsThunks';
 
 interface PostsState {
     items: Post[];
+    onePost: Post | null;
     fetchLoading: boolean;
+    fetchOneLoading: boolean;
     createLoading: boolean;
 }
 
 const initialState: PostsState = {
     items: [],
+    onePost: null,
     fetchLoading: false,
+    fetchOneLoading: false,
     createLoading: false,
 };
 
@@ -38,6 +42,17 @@ export const postsSlice = createSlice({
         });
         builder.addCase(createPost.rejected, (state) => {
             state.createLoading = false;
+        });
+
+        builder.addCase(fetchOnePost.pending, (state) => {
+            state.fetchOneLoading = true;
+        });
+        builder.addCase(fetchOnePost.fulfilled, (state, action) => {
+            state.fetchOneLoading = false;
+            state.onePost = action.payload;
+        });
+        builder.addCase(fetchOnePost.rejected, (state) => {
+            state.fetchOneLoading = false;
         });
     }
 });
