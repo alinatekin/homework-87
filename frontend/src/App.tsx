@@ -1,4 +1,5 @@
 import {Container, createTheme, CssBaseline, ThemeProvider, Typography} from "@mui/material";
+import AppToolbar from "./components/UI/AppToolbar/AppToolbar.tsx";
 
 const App = () => {
 
@@ -15,11 +16,7 @@ const App = () => {
       <ThemeProvider theme={theme}>
         <CssBaseline />
 
-        <header style={{ background: '#1976d2', padding: '15px 0', color: 'white', marginBottom: '20px' }}>
-          <Container>
-            <Typography variant="h5">Talkit</Typography>
-          </Container>
-        </header>
+        <AppToolbar />
 
         <Container>
           <Typography variant="h4">Hello!</Typography>
