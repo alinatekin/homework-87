@@ -1,6 +1,7 @@
 import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { usersReducer } from '../features/users/usersSlice';
 import { persistReducer, persistStore, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
+import {postsReducer} from "../features/posts/postsSlice.ts";
 
 const userPersistConfig = {
     key: 'store:user',
@@ -20,6 +21,7 @@ const userPersistConfig = {
 
 const rootReducer = combineReducers({
     users: persistReducer(userPersistConfig, usersReducer),
+    posts: postsReducer,
 });
 
 export const store = configureStore({
